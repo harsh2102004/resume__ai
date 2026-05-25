@@ -21,9 +21,9 @@ const HistoryIcon = () => (
 
 const CustomizePage = () => {
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="min-h-screen">
       <div className="w-[80%] max-w-screen-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <div className="md:flex md:items-center md:justify-between mb-10 pb-5 border-b border-slate-200">
+        <div className="animate-fade-up md:flex md:items-center md:justify-between mb-10 pb-5 border-b border-slate-200">
           <div className="flex-1 min-w-0">
             <h1 className="text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl">
               Smart Resume Customizer
@@ -36,7 +36,7 @@ const CustomizePage = () => {
           <div className="mt-4 flex md:mt-0 md:ml-4">
             <Link
               to="/profile"
-              className="flex items-center bg-white border border-slate-300 text-slate-700 font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-slate-100 transition-colors"
+              className="lift-card flex items-center rounded-lg border border-slate-300 bg-white/80 px-4 py-2 font-semibold text-slate-700 shadow-sm"
             >
               <HistoryIcon />
               View History

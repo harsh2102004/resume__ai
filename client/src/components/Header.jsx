@@ -30,20 +30,26 @@ const Header = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+    `px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "text-blue-600 font-semibold bg-blue-50"
-        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+        ? "bg-slate-900 text-white shadow-sm"
+        : "text-slate-700 hover:bg-white hover:text-slate-950 hover:shadow-sm"
     }`;
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-40">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl">
       <nav className="w-[90%] max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <Link to="/" className="text-2xl font-bold text-[#2563EB]">
-                SmartResume
+              <Link
+                to="/"
+                className="flex items-center gap-2 text-xl font-black tracking-tight text-slate-950"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-sm font-black text-white shadow-md">
+                  SR
+                </span>
+                <span>SmartResume</span>
               </Link>
             </div>
             {/* Desktop Navigation Links */}
@@ -67,7 +73,6 @@ const Header = () => {
           <div className="hidden md:block">
             <div className="ml-4 flex items-center md:ml-6">
               {userInfo ? (
-                // -- NEW: Profile Dropdown --
                 <div className="ml-3 relative" ref={profileMenuRef}>
                   <div>
                     <button
@@ -107,7 +112,7 @@ const Header = () => {
                   </NavLink>
                   <Link
                     to="/register"
-                    className="bg-[#2563EB] text-white font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-blue-700 transition-colors"
+                    className="btn-primary rounded-lg px-4 py-2 text-sm font-semibold"
                   >
                     Register
                   </Link>
@@ -162,7 +167,7 @@ const Header = () => {
           isMobileMenuOpen ? "max-h-96" : "max-h-0"
         }`}
       >
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-slate-200">
+        <div className="space-y-1 border-t border-slate-200 px-2 pb-3 pt-2 sm:px-3">
           {userInfo ? (
             <>
               <Link

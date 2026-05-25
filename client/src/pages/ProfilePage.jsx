@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-import { renderResumeText } from "../utils/renderResume.jsx"; // 👈 Import our shared function
+import { getApiUrl } from "../utils/api";
+import { renderResumeText } from "../utils/renderResume.jsx";
 
 const ResultModal = ({ isOpen, onClose, item }) => {
   if (!isOpen || !item) return null;
@@ -41,44 +42,51 @@ const ResultModal = ({ isOpen, onClose, item }) => {
   );
 };
 
-const FeedbackDisplay = ({ feedback }) => (
-  <div className="space-y-4">
-    {feedback.summary && (
-      <div>
-        <h4 className="font-semibold">Summary</h4>
-        <p>{feedback.summary}</p>
-      </div>
-    )}
-    {feedback.score && (
-      <div>
-        <h4 className="font-semibold">Overall Score</h4>
-        <p className="text-2xl font-bold text-blue-600">
-          {feedback.score.overall}/10
-        </p>
-      </div>
-    )}
-    {feedback.pros?.length > 0 && (
-      <div>
-        <h4 className="font-semibold">Pros</h4>
-        <ul className="list-disc list-inside">
-          {feedback.pros.map((p, i) => (
-            <li key={i}>{p}</li>
-          ))}
-        </ul>
-      </div>
-    )}
-    {feedback.cons?.length > 0 && (
-      <div>
-        <h4 className="font-semibold">Cons</h4>
-        <ul className="list-disc list-inside">
-          {feedback.cons.map((c, i) => (
-            <li key={i}>{c}</li>
-          ))}
-        </ul>
-      </div>
-    )}
-  </div>
-);
+const FeedbackDisplay = ({ feedback }) => {
+  const score =
+    feedback.score && typeof feedback.score === "object" && !Array.isArray(feedback.score)
+      ? feedback.score
+      : null;
+
+  return (
+    <div className="space-y-4">
+      {feedback.summary && (
+        <div>
+          <h4 className="font-semibold">Summary</h4>
+          <p>{feedback.summary}</p>
+        </div>
+      )}
+      {score && (
+        <div>
+          <h4 className="font-semibold">Overall Score</h4>
+          <p className="text-2xl font-bold text-blue-600">
+            {score.overall}/10
+          </p>
+        </div>
+      )}
+      {feedback.pros?.length > 0 && (
+        <div>
+          <h4 className="font-semibold">Pros</h4>
+          <ul className="list-disc list-inside">
+            {feedback.pros.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {feedback.cons?.length > 0 && (
+        <div>
+          <h4 className="font-semibold">Cons</h4>
+          <ul className="list-disc list-inside">
+            {feedback.cons.map((c, i) => (
+              <li key={i}>{c}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const ProfilePage = () => {
   const [profile, setProfile] = useState(null);
@@ -97,7 +105,7 @@ const ProfilePage = () => {
       const config = { headers: { Authorization: `Bearer ${userInfo.token}` } };
       try {
         const { data } = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/users/profile`,
+          getApiUrl("/api/users/profile"),
           config
         );
         setProfile(data);
@@ -127,9 +135,9 @@ const ProfilePage = () => {
 
   return (
     <>
-      <div className="bg-slate-50 min-h-screen">
+      <div className="min-h-screen">
         <div className="w-[80%] max-w-screen-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-          <div className="md:flex md:items-center md:justify-between mb-8 pb-4 border-b border-slate-200">
+          <div className="animate-fade-up md:flex md:items-center md:justify-between mb-8 pb-4 border-b border-slate-200">
             <div>
               <h1 className="text-3xl font-bold text-slate-800">My Profile</h1>
               {profile && (
@@ -140,7 +148,7 @@ const ProfilePage = () => {
             </div>
             <button
               onClick={logoutHandler}
-              className="bg-white border border-slate-300 text-slate-700 font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-slate-100 transition-colors"
+              className="lift-card rounded-lg border border-slate-300 bg-white/80 px-4 py-2 font-semibold text-slate-700 shadow-sm"
             >
               Logout
             </button>
@@ -155,7 +163,7 @@ const ProfilePage = () => {
                 profile.history.map((item) => (
                   <div
                     key={item._id}
-                    className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between"
+                  className="lift-card animate-fade-up flex flex-col justify-between rounded-lg border border-slate-200 bg-white/80 p-6 shadow-sm"
                   >
                     <div>
                       <span
@@ -178,21 +186,21 @@ const ProfilePage = () => {
                     </div>
                     <button
                       onClick={() => openModalWithItem(item)}
-                      className="mt-4 w-full bg-slate-100 text-slate-700 font-semibold py-2 rounded-md hover:bg-slate-200 transition-colors"
+                    className="mt-4 w-full rounded-lg bg-slate-900 py-2 font-semibold text-white transition-colors hover:bg-blue-700"
                     >
                       View Result
                     </button>
                   </div>
                 ))
               ) : (
-                <div className="col-span-full bg-white p-8 rounded-lg text-center text-slate-500">
+                <div className="glass-panel col-span-full rounded-lg p-8 text-center text-slate-500">
                   <h3 className="text-xl font-semibold">No Activity Yet</h3>
                   <p className="mt-2">
                     Your analyzed and customized resumes will appear here.
                   </p>
                   <Link
                     to="/customize"
-                    className="mt-4 inline-block bg-[#2563EB] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-blue-700"
+                    className="btn-primary mt-4 inline-block rounded-lg px-5 py-2.5 font-semibold"
                   >
                     Get Started
                   </Link>

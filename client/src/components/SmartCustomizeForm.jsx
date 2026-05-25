@@ -2,6 +2,7 @@ import React from "react";
 import { useState } from "react";
 import axios from "axios";
 import { renderResumeText } from "../utils/renderResume.jsx";
+import { getApiUrl } from "../utils/api";
 
 const SmartCustomizeForm = () => {
   const [file, setFile] = useState(null);
@@ -31,7 +32,7 @@ const SmartCustomizeForm = () => {
       };
 
       const { data } = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/customize-resume`,
+        getApiUrl("/api/customize-resume"),
         formData,
         config
       );
@@ -45,11 +46,11 @@ const SmartCustomizeForm = () => {
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl shadow-md p-6 sm:p-8">
+    <div className="glass-panel animate-fade-up rounded-lg p-6 sm:p-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 lg:col-span-3 lg:sticky lg:top-8"
+          className="space-y-4 lg:sticky lg:top-24 lg:col-span-3"
         >
           <div>
             <label
@@ -63,7 +64,7 @@ const SmartCustomizeForm = () => {
               type="file"
               accept="application/pdf"
               onChange={(e) => setFile(e.target.files[0])}
-              className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+              className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
               required
             />
           </div>
@@ -80,16 +81,16 @@ const SmartCustomizeForm = () => {
               placeholder="Paste the full job description here..."
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
-              className="block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 transition px-3 py-2"
+              className="block w-full rounded-lg border-slate-300 px-3 py-2 shadow-sm transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
               required
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2563EB] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-blue-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-primary w-full rounded-lg px-5 py-2.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "Customizing..." : "✨ Customize with AI"}
+            {loading ? "Customizing..." : "Customize with AI"}
           </button>
         </form>
 
@@ -97,7 +98,7 @@ const SmartCustomizeForm = () => {
           <label className="block text-sm font-medium text-slate-700 mb-1">
             AI-Generated Preview
           </label>
-          <div className="bg-slate-50 p-6 rounded-lg border border-slate-200 h-full min-h-[300px] overflow-auto">
+          <div className="h-full min-h-[300px] overflow-auto rounded-lg border border-slate-200 bg-white/75 p-6 shadow-inner">
             {loading ? (
               <div className="flex items-center justify-center h-full">
                 <p className="text-slate-500 animate-pulse">

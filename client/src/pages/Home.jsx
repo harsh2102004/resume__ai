@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 const AnalyzeIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    className="h-10 w-10 text-blue-600"
+    className="h-8 w-8"
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
-    strokeWidth={1.5}
+    strokeWidth={1.7}
   >
     <path
       strokeLinecap="round"
@@ -20,79 +20,105 @@ const AnalyzeIcon = () => (
 const CustomizeIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    className="h-10 w-10 text-blue-600"
+    className="h-8 w-8"
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
-    strokeWidth={1.5}
+    strokeWidth={1.7}
   >
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
-      d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.472-2.472a3.375 3.375 0 00-4.773-4.773L4.5 15.75l9.077-4.436z"
+      d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.472-2.472a3.375 3.375 0 0 0-4.773-4.773L4.5 15.75l9.077-4.436z"
     />
   </svg>
 );
 
+const actions = [
+  {
+    to: "/analyze",
+    title: "Analyze Resume",
+    description: "Upload a resume and get a structured review with scoring.",
+    icon: <AnalyzeIcon />,
+    accent: "bg-blue-600 text-white",
+  },
+  {
+    to: "/customize",
+    title: "Tailor to Job",
+    description: "Convert a job description into stronger, targeted resume copy.",
+    icon: <CustomizeIcon />,
+    accent: "bg-teal-600 text-white",
+  },
+];
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-4xl mx-auto">
-        {/* Header Text Section */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl sm:text-5xl font-bold text-slate-800 tracking-tight">
-            Elevate Your Resume with AI
-          </h1>
-          <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
-            Get instant, data-driven feedback or tailor your resume to any job
-            description in seconds.
+    <div className="min-h-[calc(100vh-8rem)] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <section className="animate-fade-up grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <span className="inline-flex rounded-full border border-blue-200 bg-white/80 px-3 py-1 text-sm font-semibold text-blue-700 shadow-sm">
+              AI resume studio
+            </span>
+            <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight text-slate-950 sm:text-6xl">
+              Make every resume feel made for the role.
+            </h1>
+          </div>
+          <p className="max-w-xl text-lg leading-8 text-slate-600">
+            Review your resume, tune it to a job post, and keep your best work
+            organized without leaving the flow.
           </p>
-        </div>
+        </section>
 
-        {/* Action Cards Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Analyze Resume Card */}
-          <Link
-            to="/analyze"
-            className="group bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-500 transition-all duration-300 ease-in-out"
-          >
-            <div className="flex items-start">
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <AnalyzeIcon />
+        <section className="mt-10 grid gap-5 md:grid-cols-2">
+          {actions.map((action, index) => (
+            <Link
+              key={action.to}
+              to={action.to}
+              className={`group lift-card glass-panel animate-fade-up rounded-lg p-6 delay-${
+                (index + 1) * 100
+              }`}
+            >
+              <div className="flex items-start gap-5">
+                <div className={`rounded-lg p-3 shadow-lg ${action.accent}`}>
+                  {action.icon}
+                </div>
+                <div>
+                  <h2 className="text-xl font-black text-slate-950">
+                    {action.title}
+                  </h2>
+                  <p className="mt-2 leading-7 text-slate-600">
+                    {action.description}
+                  </p>
+                </div>
               </div>
-              <div className="ml-6">
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Analyze Resume
-                </h2>
-                <p className="mt-2 text-slate-500">
-                  Upload your resume to get an instant AI-powered review and
-                  score.
-                </p>
+              <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-5">
+                <span className="text-sm font-semibold text-slate-500">
+                  Open workspace
+                </span>
+                <span className="rounded-full bg-slate-950 px-3 py-1 text-sm font-bold text-white transition group-hover:bg-blue-700">
+                  Start
+                </span>
               </div>
-            </div>
-          </Link>
+            </Link>
+          ))}
+        </section>
 
-          {/* Customize Resume Card */}
-          <Link
-            to="/customize"
-            className="group bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-500 transition-all duration-300 ease-in-out"
-          >
-            <div className="flex items-start">
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <CustomizeIcon />
+        <section className="mt-6 grid gap-5 sm:grid-cols-3">
+          {["Clear scoring", "Role-aware edits", "Saved results"].map(
+            (item, index) => (
+              <div
+                key={item}
+                className={`animate-fade-up rounded-lg border border-slate-200 bg-white/70 p-5 delay-${
+                  (index + 1) * 100
+                }`}
+              >
+                <div className="mb-4 h-1.5 w-12 rounded-full bg-amber-400" />
+                <p className="font-bold text-slate-800">{item}</p>
               </div>
-              <div className="ml-6">
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Tailor to Job
-                </h2>
-                <p className="mt-2 text-slate-500">
-                  Paste a job description to customize your resume for the
-                  perfect fit.
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
+            )
+          )}
+        </section>
       </div>
     </div>
   );
