@@ -20,7 +20,12 @@ const LoginPage = () => {
       localStorage.setItem("userInfo", JSON.stringify(data));
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed. Please try again");
+      setError(
+        err.response?.data?.message ||
+          (err.request
+            ? "Cannot reach the backend. Start the server and check the MongoDB connection."
+            : "Login failed. Please try again")
+      );
     }
   };
 

@@ -23,7 +23,10 @@ const RegisterPage = () => {
       navigate("/");
     } catch (err) {
       setError(
-        err.response?.data?.message || "Registration failed. Please try again."
+        err.response?.data?.message ||
+          (err.request
+            ? "Cannot reach the backend. Start the server and check the MongoDB connection."
+            : "Registration failed. Please try again.")
       );
     }
   };
