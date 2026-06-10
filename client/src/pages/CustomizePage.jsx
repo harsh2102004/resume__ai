@@ -22,13 +22,16 @@ const HistoryIcon = () => (
 const CustomizePage = () => {
   return (
     <div className="min-h-screen">
-      <div className="w-[80%] max-w-screen-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        <div className="animate-fade-up md:flex md:items-center md:justify-between mb-10 pb-5 border-b border-slate-200">
+      <div className="mx-auto w-[90%] max-w-screen-2xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="animate-fade-up mb-10 rounded-lg border border-slate-200 bg-white/70 p-5 shadow-sm md:flex md:items-center md:justify-between">
           <div className="flex-1 min-w-0">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl">
+            <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
+              Role matching
+            </span>
+            <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
               Smart Resume Customizer
             </h1>
-            <p className="mt-2 text-lg text-slate-500">
+            <p className="mt-2 text-lg leading-8 text-slate-600">
               Tailor your resume to any job description in seconds with AI
               assistance.
             </p>
@@ -36,7 +39,7 @@ const CustomizePage = () => {
           <div className="mt-4 flex md:mt-0 md:ml-4">
             <Link
               to="/profile"
-              className="lift-card flex items-center rounded-lg border border-slate-300 bg-white/80 px-4 py-2 font-semibold text-slate-700 shadow-sm"
+              className="lift-card flex items-center rounded-lg border border-slate-300 bg-white/90 px-4 py-2 font-semibold text-slate-700 shadow-sm"
             >
               <HistoryIcon />
               View History

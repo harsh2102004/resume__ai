@@ -18,9 +18,15 @@ if (baseURL) {
 
 const openai = new OpenAI(clientOptions);
 
+const DEFAULT_OPENROUTER_MODEL = "nex-agi/nex-n2-pro:free";
+const configuredModel = process.env.OPENAI_MODEL;
+
 const reviewModel =
-  process.env.OPENAI_MODEL ||
-  (baseURL ? "openrouter/free" : "gpt-4o-mini");
+  configuredModel && configuredModel !== "openrouter/free"
+    ? configuredModel
+    : baseURL
+    ? DEFAULT_OPENROUTER_MODEL
+    : "gpt-4o-mini";
 
 const emptyScore = {
   overall: 0,
@@ -141,7 +147,12 @@ Resume:
 
     return normalizeFeedback(parseJsonResponse(result));
   } catch (error) {
-    console.error("AI review failed:", error.message);
+    console.error("AI review failed:", {
+      message: error.message,
+      status: error.status,
+      model: reviewModel,
+      baseURL,
+    });
     return fallbackFeedback(
       "AI review failed. Check your API key, model, and OPENAI_BASE_URL settings, then try again."
     );

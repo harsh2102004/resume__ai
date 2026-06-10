@@ -18,7 +18,7 @@ const SuggestionItem = ({ suggestion }) => {
     const before = replaceWithMatch[1];
     const after = replaceWithMatch[2];
     return (
-      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+    <div className="rounded-lg border border-slate-200 bg-white/80 p-3 shadow-sm">
         <div className="flex items-start text-sm text-red-600">
           <span className="font-mono bg-red-100 p-1 rounded mr-2">-</span>
           <span className="line-through">{`'${before}'`}</span>
@@ -38,7 +38,7 @@ const SuggestionItem = ({ suggestion }) => {
     const after = parts[1].trim();
 
     return (
-      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+      <div className="rounded-lg border border-slate-200 bg-white/80 p-3 shadow-sm">
         <div className="flex items-center text-sm text-red-600">
           <span className="font-mono bg-red-100 p-1 rounded mr-2">-</span>
           <span className="line-through">{before}</span>
@@ -102,9 +102,8 @@ const SmartAnalyzeForm = () => {
 
   return (
     <div className="glass-panel animate-fade-up rounded-lg p-6 sm:p-8">
-      {/* Form Section */}
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
+        <div className="file-drop rounded-lg p-5">
             <label htmlFor="resume-upload" className="block text-sm font-medium text-slate-700 mb-1">
                 Upload your resume
             </label>
@@ -113,7 +112,7 @@ const SmartAnalyzeForm = () => {
                 type="file"
                 accept="application/pdf"
                 onChange={(e) => setFile(e.target.files[0])}
-                className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
+                className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-700"
                 required
             />
         </div>
@@ -127,17 +126,17 @@ const SmartAnalyzeForm = () => {
       </form>
 
       {aiFeedback && (
-        <div className="mt-8 pt-8 border-t border-slate-200">
+        <div className="mt-8 border-t border-slate-200 pt-8">
             {score && (
                 <div className="mb-8">
-                    <h3 className="text-xl font-semibold text-slate-800 mb-4">Score Breakdown</h3>
+                    <h3 className="mb-4 text-xl font-black text-slate-950">Score Breakdown</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
-                        <div className="rounded-lg border border-slate-200 bg-white/70 p-4 shadow-sm">
+                        <div className="rounded-lg border border-blue-100 bg-blue-50/80 p-4 shadow-sm">
                             <div className="text-3xl font-bold text-blue-600">{score.overall}/10</div>
                             <div className="text-sm font-medium text-slate-500 mt-1">Overall</div>
                         </div>
                         {Object.entries(score).filter(([key]) => key !== 'overall').map(([key, value]) => (
-                            <div key={key} className="rounded-lg border border-slate-200 bg-white/70 p-4 shadow-sm">
+                            <div key={key} className="rounded-lg border border-slate-200 bg-white/78 p-4 shadow-sm">
                                 <div className="text-2xl font-semibold text-slate-700">{value}/10</div>
                                 <div className="text-sm text-slate-500 mt-1 capitalize">{key}</div>
                             </div>
@@ -149,12 +148,12 @@ const SmartAnalyzeForm = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div>
                     {aiFeedback.summary && <div className="mb-6">
-                        <h3 className="text-lg font-semibold text-slate-700 mb-2">Summary</h3>
-                        <p className="text-slate-600">{aiFeedback.summary}</p>
+                        <h3 className="text-lg font-bold text-slate-800 mb-2">Summary</h3>
+                        <p className="rounded-lg border border-slate-200 bg-white/78 p-4 leading-7 text-slate-600">{aiFeedback.summary}</p>
                     </div>}
                     
                     {aiFeedback.pros?.length > 0 && <div>
-                        <h3 className="text-lg font-semibold text-slate-700 mb-2">What's Working Well (Pros)</h3>
+                        <h3 className="text-lg font-bold text-slate-800 mb-2">What's Working Well</h3>
                         <ul className="space-y-2">
                             {aiFeedback.pros.map((item, idx) => <li key={idx} className="flex"><CheckIcon /> <span className="text-slate-600">{item}</span></li>)}
                         </ul>
@@ -163,7 +162,7 @@ const SmartAnalyzeForm = () => {
 
                 <div>
                     {aiFeedback.cons?.length > 0 && <div className="mb-6">
-                        <h3 className="text-lg font-semibold text-slate-700 mb-2">Areas for Improvement (Cons)</h3>
+                        <h3 className="text-lg font-bold text-slate-800 mb-2">Areas for Improvement</h3>
                         <ul className="space-y-2">
                             {aiFeedback.cons.map((item, idx) => <li key={idx} className="flex"><CrossIcon /> <span className="text-slate-600">{item}</span></li>)}
                         </ul>
@@ -171,7 +170,7 @@ const SmartAnalyzeForm = () => {
 
                     {aiFeedback.suggestions?.length > 0 && (
                         <div>
-                            <h3 className="text-lg font-semibold text-slate-700 mb-3">
+                            <h3 className="text-lg font-bold text-slate-800 mb-3">
                                 Actionable Suggestions
                             </h3>
                             <div className="space-y-3">
@@ -187,7 +186,7 @@ const SmartAnalyzeForm = () => {
             <div className="text-center mt-10">
                 <button
                     onClick={() => setShowParsed(!showParsed)}
-                    className="bg-transparent text-[#2563EB] font-semibold py-2 px-4 rounded-lg border-2 border-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-all duration-200"
+                    className="rounded-lg border border-blue-200 bg-white/80 px-4 py-2 font-semibold text-blue-700 shadow-sm transition-all duration-200 hover:bg-blue-600 hover:text-white"
                 >
                     {showParsed ? "Hide Uploaded Resume" : "Show Uploaded Resume"}
                 </button>

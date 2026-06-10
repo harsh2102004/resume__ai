@@ -53,18 +53,18 @@ const actions = [
 
 export default function Home() {
   return (
-    <div className="min-h-[calc(100vh-8rem)] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-8rem)] px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <section className="animate-fade-up grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <section className="animate-fade-up grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <span className="inline-flex rounded-full border border-blue-200 bg-white/80 px-3 py-1 text-sm font-semibold text-blue-700 shadow-sm">
+            <span className="inline-flex rounded-full border border-blue-200 bg-white/85 px-3 py-1 text-sm font-semibold text-blue-700 shadow-sm">
               AI resume studio
             </span>
             <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight text-slate-950 sm:text-6xl">
               Make every resume feel made for the role.
             </h1>
           </div>
-          <p className="max-w-xl text-lg leading-8 text-slate-600">
+          <p className="max-w-xl rounded-lg border border-slate-200 bg-white/62 p-5 text-lg leading-8 text-slate-600 shadow-sm">
             Review your resume, tune it to a job post, and keep your best work
             organized without leaving the flow.
           </p>
@@ -75,7 +75,7 @@ export default function Home() {
             <Link
               key={action.to}
               to={action.to}
-              className={`group lift-card glass-panel animate-fade-up rounded-lg p-6 delay-${
+              className={`group lift-card glass-panel animate-fade-up rounded-lg p-6 sm:p-7 delay-${
                 (index + 1) * 100
               }`}
             >
@@ -109,7 +109,7 @@ export default function Home() {
             (item, index) => (
               <div
                 key={item}
-                className={`animate-fade-up rounded-lg border border-slate-200 bg-white/70 p-5 delay-${
+                className={`animate-fade-up rounded-lg border border-slate-200 bg-white/78 p-5 shadow-sm delay-${
                   (index + 1) * 100
                 }`}
               >

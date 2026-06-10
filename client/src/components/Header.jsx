@@ -30,23 +30,23 @@ const Header = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+    `px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
       isActive
-        ? "bg-slate-900 text-white shadow-sm"
-        : "text-slate-700 hover:bg-white hover:text-slate-950 hover:shadow-sm"
+        ? "bg-slate-950 text-white shadow-sm"
+        : "text-slate-600 hover:bg-white hover:text-slate-950 hover:shadow-sm"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/82 shadow-sm backdrop-blur-xl">
       <nav className="w-[90%] max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <Link
                 to="/"
-                className="flex items-center gap-2 text-xl font-black tracking-tight text-slate-950"
+                className="flex items-center gap-2.5 text-xl font-black tracking-tight text-slate-950"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-sm font-black text-white shadow-md">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-slate-950 to-blue-700 text-sm font-black text-white shadow-lg shadow-blue-900/20">
                   SR
                 </span>
                 <span>SmartResume</span>
@@ -77,17 +77,17 @@ const Header = () => {
                   <div>
                     <button
                       onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
-                      className="max-w-xs bg-slate-100 rounded-full flex items-center text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                      className="max-w-xs rounded-full bg-white p-1 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <span className="sr-only">Open user menu</span>
                       {/* User Avatar Initial */}
-                      <div className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-teal-600 font-bold text-white">
                         {userInfo.name.charAt(0).toUpperCase()}
                       </div>
                     </button>
                   </div>
                   {isProfileMenuOpen && (
-                    <div className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <div className="absolute right-0 mt-2 w-48 origin-top-right rounded-lg bg-white py-1 shadow-xl ring-1 ring-slate-200 focus:outline-none">
                       <Link
                         to="/profile"
                         onClick={() => setIsProfileMenuOpen(false)}
