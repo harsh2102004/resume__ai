@@ -1,126 +1,221 @@
-# SmartResume - AI Resume Assistant 🚀
+# AI Resume Analyzer 🚀
 
 <div align="center">
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express\&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge\&logo=tailwind-css\&logoColor=white)
 
 </div>
 
-**Elevate your resume to the next level with the power of AI. Get instant analysis, data-driven feedback, and tailor your resume to any job description in seconds.**
+## 📌 Overview
 
-![SmartResume Demo](https://your-link-to-image-or-gif.com/demo.gif)
-
----
-
-### 🌐 Live Demo
-
-**[SmartResume](https://smartresume-app.netlify.app/)**
+AI Resume Analyzer is a full-stack web application that helps job seekers improve their resumes using artificial intelligence. The platform analyzes resume content, provides detailed feedback, identifies missing skills, and helps users optimize their resumes for better job opportunities.
 
 ---
 
-### 📋 Table of Contents
+## 🌐 Live Demo
 
-1.  [About The Project](#-about-the-project)
-2.  [Key Features](#-key-features)
-3.  [Tech Stack](#️-tech-stack)
-4.  [Getting Started](#-getting-started)
-5.  [Environment Variables](#-environment-variables)
-6.  [API Endpoints](#-api-endpoints)
-7.  [License](#-license)
-8.  [Contact](#-contact)
+**https://airesumeanalyser-tan.vercel.app**
 
 ---
 
-### 📖 About The Project
+## ✨ Features
 
-SmartResume is a full-stack MERN application designed to help job seekers gain a competitive edge. Traditional resume writing is often a guessing game. This tool removes the guesswork by leveraging AI to provide objective, actionable feedback and helps users perfectly align their resume with the specific requirements of a job posting.
+### 🔐 Secure Authentication
 
----
+* User Registration and Login
+* JWT-based Authentication
+* Password Encryption using bcrypt
 
-### ✨ Key Features
+### 📄 Resume Analysis
 
-* **Secure User Authentication:** JWT-based login and registration to keep user data private.
-* **AI-Powered Resume Analysis:** Upload a resume to receive a detailed score, breakdown, and a list of pros and cons.
-* **AI-Powered Resume Customization:** Paste a job description to have the AI rewrite and tailor your resume, highlighting relevant keywords and skills.
-* **Personal Profile & History:** A user dashboard to view all past analysis and customization activities.
-* **Professional & Responsive UI:** A clean, modern interface built with Tailwind CSS that works beautifully on all devices.
+* Upload Resume Files
+* AI-Powered Resume Evaluation
+* Resume Scoring System
+* Detailed Feedback Reports
 
----
+### 🎯 Job Description Matching
 
-### 🛠️ Tech Stack
+* Compare Resume with Job Descriptions
+* Identify Missing Keywords
+* Skill Gap Analysis
+* ATS Optimization Suggestions
 
-This project is built with a modern MERN stack and other leading technologies.
+### 📊 User Dashboard
 
-| Frontend | Backend | Database | AI / Auth |
-| :--- | :--- | :--- | :--- |
-| **React** (Vite) | **Node.js** | **MongoDB** | **OpenRouter API** |
-| **Tailwind CSS** | **Express.js** | **Mongoose** | **JWT & bcrypt.js** |
-| **React Router** | | | |
-| **Axios** | | | |
+* View Previous Analyses
+* Track Resume Improvements
+* Manage User Profile
 
----
+### 📱 Responsive Design
 
-### 🚀 Getting Started
-
-This guide will walk you through setting up a local development environment.
-
-#### Prerequisites
-
-* **Git**: To clone the repository. [**Download Git here**](https://git-scm.com/downloads).
-* **Node.js**: `v18.x` or later is recommended. [**Download Node.js here**](https://nodejs.org/en/download).
-
-#### Installation & Setup
-
-1.  **📂 Clone the Repository**
-    ```sh
-    git clone [https://github.com/aaditya0004/smart-resume-app.git](https://github.com/aaditya0004/smart-resume-app.git)
-    cd smart-resume-app
-    ```
-
-2.  **⚙️ Set Up the Backend Server**
-    ```sh
-    # Navigate to the server folder
-    cd server
-    # Install all required packages
-    npm install
-    # Create a .env file and add your secret variables
-    touch .env
-    ```
-
-3.  **🖥️ Set Up the Frontend Client**
-    ```sh
-    # Open a new terminal and navigate to the client folder
-    cd ../client
-    # Install all required packages
-    npm install
-    # Create a .env file and add your API URL
-    touch .env
-    ```
-
-4.  **▶️ Run the Application**
-    * In the **backend** (`/server`) terminal: `npm start`
-    * In the **frontend** (`/client`) terminal: `npm run dev`
+* Mobile Friendly Interface
+* Modern UI with Tailwind CSS
+* Fast and Interactive Experience
 
 ---
 
-### 🔑 Environment Variables
+## 🛠 Tech Stack
 
-To run this project, you will need to add the following environment variables to your `.env` files.
+### Frontend
 
-#### `server/.env`
+* React.js
+* Vite
+* Tailwind CSS
+* React Router DOM
+* Axios
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB
+* Mongoose
+
+### Authentication
+
+* JWT
+* bcrypt.js
+
+### AI Integration
+
+* OpenRouter API
+
+---
+
+## 📂 Project Structure
+
+```bash
+AI-Resume-Analyzer/
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── controllers/
+│   ├── routes/
+│   ├── models/
+│   ├── middleware/
+│   └── package.json
+│
+├── README.md
+└── .gitignore
+```
+
+---
+
+## 🚀 Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
+```
+
+### Install Backend Dependencies
+
+```bash
+cd server
+npm install
+```
+
+### Install Frontend Dependencies
+
+```bash
+cd ../client
+npm install
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file inside the server folder.
+
 ```env
-# The port for the Express server
 PORT=8080
 
-# Your MongoDB connection string
 MONGO_URI=your_mongodb_connection_string
 
-# A secret key for signing JSON Web Tokens
-JWT_SECRET=your_super_secret_jwt_key
+JWT_SECRET=your_jwt_secret
 
-# Your API key from OpenRouter.ai
 OPENROUTER_API_KEY=your_openrouter_api_key
+```
+
+---
+
+## ▶️ Running the Project
+
+### Start Backend
+
+```bash
+cd server
+npm start
+```
+
+### Start Frontend
+
+```bash
+cd client
+npm run dev
+```
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of:
+
+* Home Page
+* Login Page
+* Resume Analysis Page
+* Dashboard
+* Results Page
+
+---
+
+## 🎯 Future Improvements
+
+* Resume Templates
+* PDF Export Feature
+* Cover Letter Generator
+* AI Interview Preparation
+* Multi-Language Support
+* ATS Compatibility Checker
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome.
+
+1. Fork the repository
+2. Create a new branch
+3. Commit your changes
+4. Push to your branch
+5. Create a Pull Request
+
+---
+
+## 📄 License
+
+This project is available for educational and portfolio purposes.
+
+---
+
+## 👨‍💻 Developer
+
+Developed and maintained by **Rudra**.
+
+### Live Project
+
+https://airesumeanalyser-tan.vercel.app
