@@ -112,35 +112,6 @@ AI-Resume-Analyzer/
 
 ---
 
-## 🚀 Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
-```
-
-### Install Backend Dependencies
-
-```bash
-cd server
-npm install
-```
-
-### Install Frontend Dependencies
-
-```bash
-cd ../client
-npm install
-```
-
----
-
-## 🔑 Environment Variables
-
-Create a `.env` file inside the server folder.
-
 ```env
 PORT=8080
 
@@ -167,19 +138,6 @@ npm start
 ```bash
 cd client
 npm run dev
-```
-
----
-
-## 📸 Screenshots
-
-Add screenshots of:
-
-* Home Page
-* Login Page
-* Resume Analysis Page
-* Dashboard
-* Results Page
 
 ---
 
